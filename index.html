@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>语音点餐</title>
+    <link rel="stylesheet" href="./styles.css?v=20260701-15" />
+  </head>
+  <body>
+    <aside class="demo-controls" aria-label="演示版本切换">
+      <div class="version-toggle" role="tablist" aria-label="演示版本">
+        <button class="version-btn is-active" type="button" data-version="press" aria-pressed="true">按住说话版</button>
+        <button class="version-btn" type="button" data-version="voice" aria-pressed="false">语音版</button>
+      </div>
+      <button class="demo-milk-tea" type="button">奶茶演示</button>
+    </aside>
+    <main class="screen" aria-label="语音点餐">
+      <img class="design-layer" src="./assets/design-full-original-card-row-position-dial-clean.png" alt="语音点餐设计稿" draggable="false" />
+      <span class="header-logo-cover" aria-hidden="true"></span>
+      <span class="header-subtitle-cover" aria-hidden="true"></span>
+      <div class="content-mask" aria-hidden="true"></div>
+      <div class="voice-dial-surface" aria-hidden="true"></div>
+
+      <button class="hotspot back-hotspot" type="button" aria-label="返回" data-action="back"></button>
+      <button class="hotspot dish-hotspot dish-1" type="button" aria-label="选择土豆烧牛肉盖饭" data-dish="土豆烧牛肉盖饭"></button>
+      <button class="hotspot dish-hotspot dish-2" type="button" aria-label="选择土豆牛肉拌饭" data-dish="土豆牛肉拌饭"></button>
+      <button class="hotspot dish-hotspot dish-3" type="button" aria-label="选择番茄土豆烧牛肉饭" data-dish="番茄土豆烧牛肉饭"></button>
+
+      <button class="hotspot quick quick-1" type="button" aria-label="选择土豆烧牛肉盖饭" data-dish="土豆烧牛肉盖饭">
+        <span class="dial-num">1</span><span class="dial-name">土豆烧牛肉盖饭</span>
+      </button>
+      <button class="hotspot quick quick-2" type="button" aria-label="选择土豆牛肉拌饭" data-dish="土豆牛肉拌饭">
+        <span class="dial-num">2</span><span class="dial-name">土豆牛肉拌饭</span>
+      </button>
+      <button class="hotspot quick quick-3" type="button" aria-label="选择番茄土豆烧牛肉饭" data-dish="番茄土豆烧牛肉饭">
+        <span class="dial-num">3</span><span class="dial-name">番茄土豆烧牛肉饭</span>
+      </button>
+
+      <button class="hotspot voice-hotspot" type="button" aria-label="按住说话">
+        <span class="voice-idle-state">
+          <svg class="voice-mic-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21H8v2h8v-2h-3v-3.08A7 7 0 0 0 19 11h-2Z" />
+          </svg>
+          <span class="voice-idle-label">按住说话</span>
+        </span>
+        <span class="voice-active-state">
+          <span class="voice-hold-hint"><span class="voice-send-hint">松开发送 · 上滑取消</span><span class="voice-cancel-hint">松手取消</span></span>
+          <span class="voice-wave" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+        </span>
+      </button>
+      <button class="call-end-button" type="button" aria-label="挂断电话">
+        <svg class="call-end-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .38-.22.73-.57.9l-2.2 1.1a1 1 0 0 1-1.17-.2L.58 11.73a1 1 0 0 1 .05-1.46C3.75 7.5 7.75 6 12 6s8.25 1.5 11.37 4.27a1 1 0 0 1 .05 1.46l-2.88 2.88a1 1 0 0 1-1.17.2l-2.2-1.1a1 1 0 0 1-.57-.9v-3.1A15.7 15.7 0 0 0 12 9Z" />
+        </svg>
+        <span class="call-end-label">挂断通话</span>
+      </button>
+
+      <section class="chat-window" aria-label="实时会话">
+        <div class="user-stream" aria-live="polite"></div>
+        <div class="assistant-message-row">
+          <div class="assistant-stream" aria-live="polite"></div>
+        </div>
+      </section>
+      <section class="dynamic-cards" aria-label="意图推荐商品"></section>
+      <section class="choice-stage" aria-label="商品规格确认"></section>
+      <section class="order-stage" aria-label="订单确认"></section>
+      <section class="modal-layer" aria-label="编辑弹窗"></section>
+
+      <p class="sr-live" aria-live="polite"></p>
+      <div class="font-probe" aria-hidden="true">
+        <span class="probe-brand-regular">字体</span>
+        <span class="probe-brand-bold">字体</span>
+        <span class="probe-digital-medium">123</span>
+        <span class="probe-digital-bold">123</span>
+      </div>
+    </main>
+    <aside class="comparison-panel is-hidden" aria-label="线上页面对比图">
+      <img class="comparison-image" alt="对应页面的线上样式对比" />
+    </aside>
+    <script src="./app.js?v=20260701-11"></script>
+  </body>
+</html>
